@@ -492,3 +492,15 @@ a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset:
 .lang-switch:hover, .lang-switch:focus-visible { background: color-mix(in srgb, currentColor 14%, transparent); }
 .nav .lang-switch { align-self: center; margin-left: 0.6rem; min-height: 34px; padding: 0 1.1rem; }
 .menu__foot .lang-switch--menu { width: fit-content; min-height: 44px; padding: 0 1.4rem; font-family: inherit; font-size: 0.95rem; letter-spacing: 0.02em; text-transform: none; }
+
+/* ───────── Classic ⇄ lab ───────── */
+html[data-mode='lab'], html[data-mode='lab'] body { background: #07070b; }
+.mode-switch { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; align-self: center; min-height: 34px; margin-left: 0.5rem; padding: 0 1rem; border: 1.5px solid currentColor; border-radius: 999px; background: transparent; font-family: var(--mono); font-size: var(--text-xs); letter-spacing: 0.14em; text-transform: uppercase; color: inherit; transition: background-color 0.3s; }
+.mode-switch:hover, .mode-switch:focus-visible { background: color-mix(in srgb, currentColor 14%, transparent); }
+.mode-switch i { width: 9px; height: 9px; border-radius: 50%; background: conic-gradient(#f3ff2e, #8ff4ff, #d3c8ff, #ffcdbd, #f3ff2e); animation: mode-spin 3s linear infinite; }
+@keyframes mode-spin { to { transform: rotate(1turn); } }
+.mode-switch--bar { display: none; }
+@media (max-width: 800px) { .mode-switch--bar { display: inline-flex; margin-left: auto; margin-right: 0.5rem; } }
+.nav:has(.burger[aria-expanded='true']) .mode-switch--bar { visibility: hidden; }
+.mode-curtain { position: fixed; inset: 0; z-index: 300; visibility: hidden; display: grid; place-items: center; background: #0a0a0f; color: #f4f2ee; will-change: transform; }
+.mode-curtain span { font-size: clamp(3.5rem, 17vw, 18rem); font-weight: 800; line-height: 0.8; letter-spacing: -0.055em; text-transform: uppercase; }

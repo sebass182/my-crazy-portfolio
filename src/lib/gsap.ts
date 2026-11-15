@@ -15,3 +15,6 @@ export const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 export { gsap, ScrollTrigger, SplitText, useGSAP }
+
+// dev only: lets a test drive time by hand (gsap.updateRoot) where frames are throttled
+if (import.meta.env.DEV) (window as unknown as { gsap?: typeof gsap }).gsap = gsap

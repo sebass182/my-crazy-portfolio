@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { gsap, SplitText, prefersReducedMotion, useGSAP } from '../lib/gsap'
 import { useLang } from '../i18n/context'
 import { aboutEn } from '../i18n/content.en'
+import { bio, columns, experience } from '../data/about'
 
 const base = import.meta.env.BASE_URL
 
@@ -15,31 +16,6 @@ const photos = [
   { f: 'bike', w: 148, h: 202, x: 17.4, y: 2, wd: 19.3, z: 3, r: -4, d: 1.7, sy: 360, sx: 60, rot: -12, z0: 0.4, z1: 1.8, alt: 'Un fat-bike sur un pont de métal au coucher du soleil' },
   { f: 'camera', w: 640, h: 824, x: 0, y: 40, wd: 34.7, z: 4, r: -2.5, d: 1.4, sy: 160, sx: 40, rot: -6, z0: 0.6, z1: 1.35, alt: 'Reflet derrière une vitre, un appareil photo devant le visage' },
   { f: 'skate', w: 560, h: 722, x: 65, y: 68.5, wd: 27, z: 4, r: 4, d: 1.9, sy: 300, sx: -60, rot: 10, z0: 0.48, z1: 1.55, alt: 'Un saut de skateboard devant une clôture, photo d’archive' },
-]
-
-const bio =
-  "Avec plus de 15 ans d'expérience en design numérique, UI/UX et direction artistique, j'accompagne les entreprises, agences et grands comptes dans la création de produits digitaux performants, d'architectures d'information complexes et d'identités visuelles mémorables."
-
-// The same words as the CV (sebasslemyre-site): headings, lists, roles and years
-const columns = [
-  { title: 'Outils', items: ['Figma', 'Suite Adobe CC · WordPress', 'IA : Midjourney, Ideogram, Claude Code, Suno, Veo, Gemini, NotebookLM'] },
-  {
-    title: 'Compétences',
-    items: ['Bibliothèques de composants Figma', 'Prototypage haute fidélité', 'Direction créative & Branding', "Architecture de l'information", 'IA générative'],
-  },
-  {
-    title: 'Intérêts',
-    items: ['Photographie & Drone', 'Création musicale & Audio génératif', 'Curation typographique & Culture visuelle', 'Fat-bike & Exploration plein air'],
-  },
-]
-
-const experience = [
-  { years: '2023—2026', company: 'SmartBug Media', role: 'Senior UI/UX Web Designer' },
-  { years: '2022—2023', company: 'Globalia', role: 'Senior UI/UX Web Designer & Directeur artistique' },
-  { years: '2020—2022', company: 'Pigiste', role: 'Designer graphique et web' },
-  { years: '2017—2020', company: 'Inovision Web', role: 'Designer Web UI/UX' },
-  { years: '2012—2016', company: 'Empire Sport', role: 'Designer principal' },
-  { years: '1999—2011', company: 'Antérieures', role: 'Graphiste et graphiste web' },
 ]
 
 // iOS 13+ only hands out the device's motion after a tap (and a yes); everywhere else it just flows.

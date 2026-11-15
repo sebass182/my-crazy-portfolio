@@ -3,6 +3,7 @@ import { gsap, prefersReducedMotion, useGSAP } from '../lib/gsap'
 import { jumpTo } from '../lib/jump'
 import { useLang } from '../i18n/context'
 import { magnetic } from '../lib/magnetic'
+import { useMode } from '../mode/context'
 
 const hrefs = ['#work', '#about', '#contact'] as const
 
@@ -11,6 +12,7 @@ const NAME = 'Sébastien Lemyre'
 
 export default function Nav({ ready }: { ready: boolean }) {
   const { lang, setLang, t } = useLang()
+  const { setMode, canLab } = useMode()
   const links = [t.navWork, t.navAbout, t.navContact].map((label, i) => ({ href: hrefs[i], label }))
   const other = lang === 'fr' ? 'en' : 'fr'
   const root = useRef<HTMLDivElement>(null)
@@ -35,7 +37,7 @@ export default function Nav({ ready }: { ready: boolean }) {
 
   // The language switch leans towards the pointer, like the footer's buttons
   useGSAP(
-    (_, contextSafe) => (prefersReducedMotion() ? undefined : magnetic(gsap.utils.toArray<HTMLElement>('.lang-switch'), contextSafe!)),
+    (_, contextSafe) => (prefersReducedMotion() ? undefined : magnetic(gsap.utils.toArray<HTMLElement>('.lang-switch, .mode-switch'), contextSafe!)),
     { scope: root },
   )
 
@@ -221,7 +223,21 @@ export default function Nav({ ready }: { ready: boolean }) {
           <button className="lang-switch" type="button" lang={other} aria-label={t.switchAria} onClick={() => setLang(other)}>
             {other}
           </button>
+          {canLab && (
+            <button className="mode-switch" type="button" aria-label={t.labAria} onClick={() => setMode('lab')}>
+              <i aria-hidden="true" />
+              {t.labTo}
+            </button>
+          )}
         </nav>
+
+        {/* phones have no inline links: the switch sits in the bar itself, next to the burger */}
+        {canLab && (
+          <button className="mode-switch mode-switch--bar" type="button" aria-label={t.labAria} onClick={() => setMode('lab')}>
+            <i aria-hidden="true" />
+            {t.labTo}
+          </button>
+        )}
 
         <button
           ref={burger}
