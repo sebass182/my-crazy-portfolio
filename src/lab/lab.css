@@ -77,7 +77,9 @@
 .lab-proj__top { display: flex; align-items: baseline; gap: 0.7rem; }
 .lab-proj__top em { font-family: var(--serif); font-size: clamp(2.4rem, 4.4vw, 4.6rem); line-height: 0.9; color: var(--accent); }
 .lab-proj__top span { color: var(--dim); }
-.lab-proj__name { align-self: center; justify-self: center; max-width: 100%; text-align: center; text-wrap: balance; mix-blend-mode: difference; color: #fff; font-size: clamp(2.7rem, 11.4vw, 13rem); font-weight: 800; line-height: 0.84; letter-spacing: -0.05em; text-transform: uppercase; }
+.lab-proj__name { align-self: center; justify-self: center; max-width: 100%; text-align: center; text-wrap: balance; color: #fff; font-size: clamp(2.7rem, 11.4vw, 13rem); font-weight: 800; line-height: 0.84; letter-spacing: -0.05em; text-transform: uppercase; }
+.lab-proj__name { transition: opacity 0.4s; }
+.lab.is-peek .lab-proj__name { opacity: 0.1; }
 .lab-proj__name.is-long { font-size: clamp(2.3rem, 8.2vw, 9.5rem); }
 .lab-proj__name div { will-change: transform; }
 .lab-proj__foot { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; }
@@ -125,7 +127,7 @@
   .lab-hero__meta { flex-direction: column; align-items: flex-start; gap: 1.2rem; }
   .lab-hero__cue { align-self: flex-end; }
 
-  .lab-proj__name { align-self: start; margin-top: 35vh; font-size: 14.5vw; }
+  .lab-proj__name { align-self: start; margin-top: 37vh; font-size: 14.5vw; }
   .lab-proj__name.is-long { font-size: 11.5vw; }
   .lab-proj__foot { flex-direction: column; align-items: stretch; gap: 1.1rem; }
   .lab-proj__sum { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }

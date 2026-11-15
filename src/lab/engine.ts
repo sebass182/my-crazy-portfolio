@@ -275,8 +275,8 @@ export function createEngine(o: EngineOptions): Engine {
     camera.updateProjectionMatrix()
     view.aspect = w / h
     view.narrow = w / h < 0.95
-    view.fitX = Math.min(1, view.aspect * 1.15)
-    view.planeScale = Math.min(1, (2 * half * Z.focus * view.aspect * 0.9) / Z.planeW)
+    view.fitX = clamp(view.aspect / 1.7, 0.5, 1)
+    view.planeScale = Math.min(1, (2 * half * Z.focus * view.aspect * (view.narrow ? 0.9 : 0.64)) / Z.planeW)
     post.uniforms.uRes.value.set(w * dpr, h * dpr)
     const u = pMat.uniforms
     u.uProj.value = (h * dpr) / (2 * half)
@@ -329,23 +329,25 @@ export function createEngine(o: EngineOptions): Engine {
       let x = view.narrow ? 0 : side * 0.2
       let ry = -side * (view.narrow ? 0.07 : 0.12)
       let alpha: number
+      let light = 1
       if (d >= Z.focus) {
         const far = d - Z.focus
         alpha = 1 - smooth(5, 15, far)
         x += side * far * (view.narrow ? 0.03 : 0.07)
-        mu.uLight.value = 1 - smooth(1, 9, far) * 0.55
+        light = 1 - smooth(1, 9, far) * 0.55
       } else {
         const p = clamp((Z.focus - d) / Z.focus, 0, 1.3)
         const e = p * p
         x += side * e * (w * 0.9 + 1.2)
         ry += -side * e * 1.15
         alpha = 1 - smooth(0.5, 0.98, p)
-        mu.uLight.value = 1
       }
       alpha *= 1 - s.blob // nothing shows through the hero
       m.visible = alpha > 0.003 && mu.uLoaded.value > 0
       if (!m.visible) continue
       const near = 1 - smooth(0, 3, Math.abs(d - Z.focus)) // 1 when this is the screen in focus
+      // on a wide screen the project's name lies across its screen: the picture steps back for it, and comes forward under the pointer
+      mu.uLight.value = light * (view.narrow ? 1 : 1 - near * 0.5 * (1 - hover))
       m.position.x = x
       m.position.y = ((i % 3) - 1) * 0.05 + (view.narrow ? 0.55 : 0.1)
       m.rotation.set(-mouse.sy * 0.06 * near, ry + mouse.sx * 0.1 * near, 0)

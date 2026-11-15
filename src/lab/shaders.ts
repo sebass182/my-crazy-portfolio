@@ -86,7 +86,7 @@ void main() {
   vColor = skin * uW.x + dust * uW.y + px.rgb * uW.z + palette(gr * 0.13 + aSeed.x * 0.12 + uTime * 0.01) * uW.w;
 
   float farFade = (1.0 - smoothstep(uTunnelLen * 0.55, uTunnelLen, ahead)) * smoothstep(1.0, 4.5, ahead);
-  vAlpha = uW.x * 0.5 * grow + uW.y * 0.5 * farFade + uW.z * px.a * uPortraitDim + uW.w * 0.5;
+  vAlpha = uW.x * 0.42 * grow + uW.y * 0.5 * farFade + uW.z * px.a * uPortraitDim + uW.w * 0.5;
   vSolid = uW.z; // the portrait covers what is behind it; everything else adds its light
 }
 `

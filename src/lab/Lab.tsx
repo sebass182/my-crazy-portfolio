@@ -248,7 +248,10 @@ export default function Lab({ onOpen, paused }: { onOpen: (p: Project) => void; 
 
       const onResize = () => eng.resize()
       window.addEventListener('resize', onResize)
-      hoverRef.current = eng.hover
+      hoverRef.current = (on) => {
+        eng.hover(on)
+        el.classList.toggle('is-peek', on) // the name fades so the screen under the pointer can be seen
+      }
       jump.current = (time) => window.scrollTo({ top: (time / tm.total) * range(), behavior: 'smooth' })
       const unMagnet = magnetic(qa<HTMLElement>('.lab-magnetic'), contextSafe!, 0.3)
 
