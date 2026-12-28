@@ -76,9 +76,6 @@ export default function Contact({ ready }: { ready: boolean }) {
           <a className="magnetic pill pill--outline" href={t.cvHref} onClick={() => track('click-cv')}>
             {t.cvLabel}
           </a>
-          <a className="magnetic pill pill--outline" href={t.charlevoixHref} target="_blank" rel="noopener" aria-label={t.charlevoixAria}>
-            Tout Charlevoix
-          </a>
         </div>
         <span className="label">{t.footerLabel}</span>
       </div>

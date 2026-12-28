@@ -296,7 +296,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   .magnetic--big { font-size: 7.2vw; }
   .contact__bottom { flex-direction: column; align-items: stretch; gap: 1.4rem; }
   .contact__links { flex-wrap: nowrap; }
-  .contact__links .pill { flex: 1 1 auto; text-align: center; white-space: nowrap; padding: 1.1rem 0.5rem; }
+  .contact__links .pill { flex: 1; text-align: center; padding: 1.1rem 0.5rem; }
   .contact__bottom > .label { text-align: center; opacity: 0.6; font-size: var(--text-xs); }
 }
 

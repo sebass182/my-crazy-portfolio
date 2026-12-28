@@ -412,9 +412,6 @@ export default function Lab({ onOpen, paused }: { onOpen: (p: Project) => void; 
             <a className="lab-pill lab-pill--cta lab-magnetic" href={t.cvHref} onClick={() => track('click-cv')}>
               {t.cvLabel}
             </a>
-            <a className="lab-pill lab-pill--cta lab-magnetic" href={t.charlevoixHref} target="_blank" rel="noopener" aria-label={t.charlevoixAria}>
-              Tout Charlevoix
-            </a>
           </div>
           <p className="lab-label lab-contact__foot lab-fx">
             <span>{t.footerLabel}</span>
