@@ -354,7 +354,11 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 .btn--outline { background: transparent; color: var(--ink); }
 
 /* ───────── Cards: caption action + hover image ───────── */
-.card__cta { grid-column: 2; margin-top: 1rem; font-family: var(--mono); font-size: var(--text-xs); letter-spacing: 0.14em; text-transform: uppercase; }
+.card__links { grid-column: 2; margin-top: 1rem; display: flex; flex-wrap: wrap; column-gap: 1.8rem; font-family: var(--mono); font-size: var(--text-xs); }
+.card__cta { letter-spacing: 0.14em; text-transform: uppercase; }
+.card__site { position: relative; letter-spacing: 0.04em; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.35em; transition: text-decoration-color 0.3s; }
+.card__site::before { content: ''; position: absolute; inset: -0.9rem -0.6rem; } /* a finger-sized target */
+.card__site:hover, .card__site:focus-visible { text-decoration-color: currentColor; }
 .card__arrow { display: inline-block; transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1); }
 .card:hover .card__arrow { transform: translateX(6px); }
 
@@ -372,7 +376,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset:
 }
 
 @media (max-width: 800px) {
-  .card__cta { grid-column: auto; margin-top: 0.8rem; }
+  .card__links { grid-column: auto; margin-top: 0.8rem; }
   .hero__cta .btn { flex: 1 1 auto; justify-content: center; }
 }
 

@@ -218,9 +218,17 @@ export default function Work({ onOpen, paused }: { onOpen: (p: Project) => void;
                 </span>
                 <h3>{p.name}</h3>
                 <p>{p.tags}</p>
-                <span className="card__cta" style={{ color: p.accent }} aria-hidden="true">
-                  {t.cardCta} <span className="card__arrow">→</span>
-                </span>
+                <div className="card__links" style={{ color: p.accent }}>
+                  <span className="card__cta" aria-hidden="true">
+                    {t.cardCta} <span className="card__arrow">→</span>
+                  </span>
+                  {/* the live site, reachable without opening the project (search engines never click) */}
+                  {p.url && (
+                    <a className="card__site" href={p.url} target="_blank" rel="noopener" onClick={(e) => e.stopPropagation()}>
+                      {new URL(p.url).host} <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                </div>
               </div>
             </article>
           ))}
