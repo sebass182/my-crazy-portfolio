@@ -155,6 +155,11 @@ export default function ProjectView({ project, onClose, onNavigate }: Props) {
             </div>
           </dl>
         )}
+        {project.url && (
+          <a className="pv__visit" href={project.url} target="_blank" rel="noopener" aria-label={t.visitAria(project.name)}>
+            {t.visitSite} <span aria-hidden="true">↗</span>
+          </a>
+        )}
       </header>
 
       {project.brand && !study && (

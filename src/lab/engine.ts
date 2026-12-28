@@ -17,6 +17,7 @@ import {
   ShaderMaterial,
   Texture,
   TextureLoader,
+  VideoTexture,
   Vector2,
   Vector3,
   Vector4,
@@ -35,6 +36,7 @@ ColorManagement.enabled = false
 export type EngineOptions = {
   host: HTMLElement
   screens: string[] // one per project, 1161 × 725
+  films?: (string | undefined)[] // a silent film for some of the screens: it takes the picture's place once it plays
   portrait: string
   others: { src: string; w: number; h: number }[]
   low: boolean // phones and weak machines: fewer particles, lower resolution
@@ -47,6 +49,7 @@ export type Engine = {
   resize: () => void
   front: () => number // index of the carousel picture facing the camera
   hover: (on: boolean) => void // the pointer is over the project screen in focus
+  rest: () => void // a case study covers the scene: the films stop until the next frame
   dispose: () => void
 }
 
@@ -223,6 +226,34 @@ export function createEngine(o: EngineOptions): Engine {
     u.uLoaded.value = 1
   }
 
+  // a screen's film is only fetched once that screen shows; it rests while the screen is out of sight
+  const films = planes.map((m, i) => {
+    const src = o.films?.[i]
+    if (!src) return null
+    const v = document.createElement('video')
+    v.muted = v.loop = v.playsInline = true
+    v.preload = 'none'
+    v.src = src
+    v.addEventListener(
+      'playing',
+      () => {
+        if (!alive) return
+        const t = new VideoTexture(v)
+        textures.push(t)
+        intoSheet(m)(t)
+      },
+      { once: true },
+    )
+    return { v, on: false }
+  })
+  const runFilm = (i: number, on: boolean) => {
+    const f = films[i]
+    if (!f || f.on === on) return
+    f.on = on
+    if (on) f.v.play().catch(() => {}) // refused: the picture stays
+    else f.v.pause()
+  }
+
   const first = 3
   const critical = [
     () =>
@@ -344,6 +375,7 @@ export function createEngine(o: EngineOptions): Engine {
       }
       alpha *= 1 - s.blob // nothing shows through the hero
       m.visible = alpha > 0.003 && mu.uLoaded.value > 0
+      runFilm(i, m.visible)
       if (!m.visible) continue
       const near = 1 - smooth(0, 3, Math.abs(d - Z.focus)) // 1 when this is the screen in focus
       // on a wide screen the project's name lies across its screen: the picture steps back for it, and comes forward under the pointer
@@ -395,6 +427,12 @@ export function createEngine(o: EngineOptions): Engine {
   function dispose() {
     alive = false
     window.removeEventListener('pointermove', onMove)
+    films.forEach((f) => {
+      if (!f) return
+      f.v.pause()
+      f.v.removeAttribute('src')
+      f.v.load()
+    })
     textures.forEach((t) => t.dispose())
     blank.dispose()
     pGeo.dispose()
@@ -409,5 +447,5 @@ export function createEngine(o: EngineOptions): Engine {
     canvas.remove()
   }
 
-  return { ready, frame, resize, front: () => frontIndex, hover: (on) => void (hoverGoal = on ? 1 : 0), dispose }
+  return { ready, frame, resize, front: () => frontIndex, hover: (on) => void (hoverGoal = on ? 1 : 0), rest: () => films.forEach((_, i) => runFilm(i, false)), dispose }
 }

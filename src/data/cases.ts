@@ -3,10 +3,14 @@
 // z = stacking order; d = parallax depth (back ≈ 0.15, front ≈ 2).
 //   kind  bg    a full-panel ground (never moves)      mod    a rectangular screen / photo / card (rounded corners + shadow)
 //         shape a see-through cut-out (phone, sticker…) cut   the edges where a module runs off the slide: t b l r (kept square)
-export type CaseLayer = { f: string; iw: number; ih: number; x: number; y: number; w: number; z: number; d: number; kind: 'bg' | 'mod' | 'shape'; cut?: string; alt?: string }
+export type CaseLayer = { f: string; iw: number; ih: number; x: number; y: number; w: number; z: number; d: number; kind: 'bg' | 'mod' | 'shape'; cut?: string; alt?: string; px?: number; loc?: boolean; v?: string; vb?: [number, number, number, number, number] }
 export type CaseSlide = { n: string; title: string; text: string; stage: string; bleed?: boolean; layers: CaseLayer[] }
-export type CaseImg = { f: string; iw: number; ih: number; alt: string }
+export type CaseImg = { f: string; iw: number; ih: number; alt: string; loc?: boolean; v?: string }
 export type CaseMeta = { role: string; agency: string; scope: string; tools: string }
+// loc = a screenshot that also exists in English, under en/ in the same folder (same name, same size)
+// v = a film of the same view (muted loop) laid over the picture; vb = where it sits on the picture, for a phone: left, top, width, height, corner (%)
+// still = only in the version with pictures (its film already shows it)
+// px = x on a phone, where the slide clips a layer that starts left of its panel
 // a goal chip floating over the context photo: x / y / w / h are % of the photo's width (y of its height)
 export type CaseChip = { n: string; text: string; x: number; y: number; w: number; h: number }
 export type CaseData = {
@@ -19,6 +23,486 @@ export type CaseData = {
 }
 
 export const cases: Record<string, CaseData> = {
+ "tout-charlevoix": {
+  "base": "cases/charlevoix/",
+  "meta": {
+   "role": "Créateur, designer & D.A.",
+   "agency": "Projet personnel",
+   "scope": "Carte 3D · Guide bilingue · Films de drone · Identité de marque · Référencement",
+   "tools": "Claude Code · three.js · Blender"
+  },
+  "hero": {
+   "f": "hero.webp",
+   "iw": 2382,
+   "ih": 1494,
+   "loc": true,
+   "v": "hero.mp4",
+   "alt": "Page d’accueil — Tout Charlevoix",
+   "x": 9.6,
+   "y": 6.2,
+   "w": 80.9
+  },
+  "intro": {
+   "lead": "Ce projet personnel part d'une idée simple, montrer à quoi ressemble Charlevoix avant d'y aller. J'ai imaginé un portail où la région se découvre d'abord en relief, sur une carte 3D qu'on tourne du bout du doigt, puis en détail, avec ses villages, ses tables, ses sentiers et ses événements. De l'idée à la mise en ligne, tout est conçu et dirigé en solo, avec l'aide de l'IA.",
+   "photo": {
+    "f": "intro.webp",
+    "iw": 1100,
+    "ih": 1416,
+    "v": "intro.mp4",
+    "alt": "Le clocher des Éboulements au coucher du soleil, devant le fleuve et l’Isle-aux-Coudres"
+   },
+   "chips": [
+    {
+     "n": "01",
+     "text": "Faire voir la région en 3D avant le départ",
+     "x": -11.7,
+     "y": 7,
+     "w": 46.1,
+     "h": 13.1
+    },
+    {
+     "n": "02",
+     "text": "Réunir toutes les adresses au même endroit, en deux langues",
+     "x": -5.4,
+     "y": 57,
+     "w": 46.1,
+     "h": 15
+    },
+    {
+     "n": "03",
+     "text": "Rester rapide, même sur un vieux téléphone",
+     "x": 47,
+     "y": 81,
+     "w": 46.1,
+     "h": 13.1
+    }
+   ]
+  },
+  "slides": [
+   {
+    "n": "01",
+    "title": "Une carte 3D au relief réel, pleine de vie",
+    "text": "Le terrain vient de relevés LiDAR publics : chaque montagne est à sa place. Et la région bouge. Les skieurs dévalent les pistes, le traversier va à l'Isle-aux-Coudres, les kayaks longent la rive et les cyclistes roulent au village. Tous sont modélisés dans Blender et assez légers pour tourner dans le navigateur, sans rien installer.",
+    "stage": "#cfe7f7",
+    "layers": [
+     {
+      "f": "g1-region.webp",
+      "iw": 1448,
+      "ih": 905,
+      "x": 8,
+      "y": 5.5,
+      "w": 84,
+      "z": 1,
+      "d": 0.5,
+      "kind": "mod",
+      "loc": true,
+      "v": "g1-region.mp4",
+      "alt": "Une carte 3D au relief réel, pleine de vie : aperçu de l’interface"
+     },
+     {
+      "f": "g1-ski.webp",
+      "iw": 1100,
+      "ih": 733,
+      "x": -7,
+      "y": 43.4,
+      "w": 57,
+      "z": 3,
+      "d": 1.4,
+      "kind": "mod",
+      "v": "g1-ski.mp4",
+      "px": -2,
+      "alt": "Un skieur sur la piste : aperçu de l’interface"
+     },
+     {
+      "f": "g1-traversier.webp",
+      "iw": 900,
+      "ih": 652,
+      "x": 54,
+      "y": 49.6,
+      "w": 38,
+      "z": 2,
+      "d": 0.9,
+      "kind": "mod",
+      "v": "g1-traversier.mp4",
+      "alt": "Le traversier sur le fleuve : aperçu de l’interface"
+     },
+     {
+      "f": "g1-kayaks.webp",
+      "iw": 900,
+      "ih": 562,
+      "x": 8,
+      "y": 75,
+      "w": 43,
+      "z": 4,
+      "d": 0.9,
+      "kind": "mod",
+      "v": "g1-kayaks.mp4",
+      "alt": "Des kayaks près de la rive : aperçu de l’interface"
+     },
+     {
+      "f": "g1-velos.webp",
+      "iw": 900,
+      "ih": 604,
+      "x": 54,
+      "y": 75.1,
+      "w": 38,
+      "z": 4,
+      "d": 0.9,
+      "kind": "mod",
+      "v": "g1-velos.mp4",
+      "alt": "Des cyclistes au village : aperçu de l’interface"
+     }
+    ]
+   },
+   {
+    "n": "02",
+    "title": "Faune, sentiers, villages : trois boutons pour explorer",
+    "text": "Le bouton Faune mène à 21 animaux, du béluga à l'orignal, chacun dans son milieu. Le bouton Sentiers dessine le tracé sur la montagne, avec la longueur, la montée et le profil. Le bouton Villages survole un village pendant que le jour tombe et que les lumières s'allument.",
+    "stage": "#8fc3e6",
+    "layers": [
+     {
+      "f": "b2-faune.webp",
+      "iw": 1448,
+      "ih": 905,
+      "x": 8,
+      "y": 5.5,
+      "w": 84,
+      "z": 1,
+      "d": 0.5,
+      "kind": "mod",
+      "loc": true,
+      "v": "b2-faune.mp4",
+      "alt": "Le bouton Faune, un orignal dans un lac : aperçu de l’interface"
+     },
+     {
+      "f": "b2-village.webp",
+      "iw": 1200,
+      "ih": 750,
+      "x": -7,
+      "y": 49.5,
+      "w": 60,
+      "z": 2,
+      "d": 1.4,
+      "kind": "mod",
+      "loc": true,
+      "v": "b2-village.mp4",
+      "px": 4,
+      "alt": "Le bouton Villages, Baie-Saint-Paul à la tombée du jour : aperçu de l’interface"
+     },
+     {
+      "f": "g3-tel.webp",
+      "iw": 720,
+      "ih": 1506,
+      "x": 58,
+      "y": 35,
+      "w": 34,
+      "z": 3,
+      "d": 1,
+      "kind": "shape",
+      "loc": true,
+      "v": "g3-tel.mp4",
+      "vb": [
+       3.125,
+       1.494,
+       93.75,
+       97.01,
+       11.8
+      ],
+      "alt": "Le bouton Sentiers, le tracé du Pioui : aperçu de l’interface"
+     },
+     {
+      "f": "b2-boutons.webp",
+      "iw": 1200,
+      "ih": 156,
+      "x": 0,
+      "y": 84,
+      "w": 53,
+      "z": 4,
+      "d": 1.8,
+      "kind": "shape",
+      "loc": true,
+      "px": 4,
+      "alt": "Les boutons Villages, En direct, Faune et Sentiers : aperçu de l’interface"
+     }
+    ]
+   },
+   {
+    "n": "03",
+    "title": "Quatre saisons, le jour, la nuit et la météo en direct",
+    "text": "On change de saison d'un clic : la neige couvre les sommets, les feuilles rougissent, le vert revient. Un curseur mène du matin à la nuit étoilée. Et le bouton En direct donne la vraie météo, le vent et la marée, puis règle la carte sur l'heure et la saison du moment.",
+    "stage": "linear-gradient(180deg, #8fc3e6 0%, #2b49c9 48%, #0a1550 100%)",
+    "layers": [
+     {
+      "f": "b3-saisons.webp",
+      "iw": 1448,
+      "ih": 905,
+      "x": 8,
+      "y": 5.5,
+      "w": 84,
+      "z": 1,
+      "d": 0.5,
+      "kind": "mod",
+      "v": "b3-saisons.mp4",
+      "loc": true,
+      "alt": "La même vallée au printemps, en été, en automne et en hiver : aperçu de l’interface"
+     },
+     {
+      "f": "b3-meteo.webp",
+      "iw": 1000,
+      "ih": 142,
+      "x": 0,
+      "y": 87,
+      "w": 53,
+      "z": 4,
+      "d": 1.8,
+      "kind": "shape",
+      "loc": true,
+      "px": 4,
+      "alt": "La météo et la marée en direct : aperçu de l’interface"
+     },
+     {
+      "f": "b3-nuit.webp",
+      "iw": 1200,
+      "ih": 750,
+      "x": -7,
+      "y": 53,
+      "w": 60,
+      "z": 2,
+      "d": 1.4,
+      "kind": "mod",
+      "loc": true,
+      "v": "b3-nuit.mp4",
+      "px": 4,
+      "alt": "La carte sous les étoiles : aperçu de l’interface"
+     },
+     {
+      "f": "b3-tel.webp",
+      "iw": 720,
+      "ih": 1506,
+      "x": 58,
+      "y": 43.5,
+      "w": 34,
+      "z": 3,
+      "d": 1,
+      "kind": "shape",
+      "loc": true,
+      "v": "b3-tel.mp4",
+      "vb": [
+       3.125,
+       1.494,
+       93.75,
+       97.01,
+       11.8
+      ],
+      "alt": "La météo en direct sur téléphone : aperçu de l’interface"
+     }
+    ]
+   },
+   {
+    "n": "04",
+    "title": "Un guide complet, en français et en anglais",
+    "text": "Plus de 600 pages par langue : villages, restaurants, hébergements, plages, randonnées et calendrier des événements. Chaque page a sa photo ou son film d'en-tête, son lien vers la carte et ses données pour les moteurs de recherche.",
+    "stage": "#2739ff",
+    "layers": [
+     {
+      "f": "g2-plages.webp",
+      "iw": 1448,
+      "ih": 905,
+      "x": 8,
+      "y": 5.5,
+      "w": 84,
+      "z": 1,
+      "d": 0.5,
+      "kind": "mod",
+      "loc": true,
+      "v": "g2-plages.mp4",
+      "alt": "Un guide complet, en français et en anglais : aperçu de l’interface"
+     },
+     {
+      "f": "g2-chiffres.webp",
+      "iw": 1300,
+      "ih": 640,
+      "x": 11,
+      "y": 44.5,
+      "w": 78,
+      "z": 4,
+      "d": 1.2,
+      "kind": "shape",
+      "loc": true,
+      "alt": "Beaucoup d’espace par habitant : aperçu de l’interface"
+     },
+     {
+      "f": "g2-calendrier.webp",
+      "iw": 1192,
+      "ih": 780,
+      "x": 8,
+      "y": 77.5,
+      "w": 51,
+      "z": 2,
+      "d": 0,
+      "kind": "mod",
+      "loc": true,
+      "cut": "b",
+      "alt": "Le calendrier des événements : aperçu de l’interface"
+     },
+     {
+      "f": "g2-tel.webp",
+      "iw": 720,
+      "ih": 1506,
+      "x": 63,
+      "y": 77.5,
+      "w": 29,
+      "z": 3,
+      "d": 0,
+      "kind": "shape",
+      "loc": true,
+      "v": "g2-tel.mp4",
+      "vb": [
+       3.125,
+       1.494,
+       93.75,
+       97.01,
+       11.8
+      ],
+      "alt": "L’accueil sur téléphone : aperçu de l’interface"
+     }
+    ]
+   },
+   {
+    "n": "05",
+    "title": "Une page pour chaque commerce, et des outils",
+    "text": "Plus de 400 adresses ont leur fiche. Celle de l'Auberge de nos Aïeux, aux Éboulements, donne l'essentiel, la météo du jour sur place et les événements à quelques minutes. L'auberge est même modélisée sur la carte, piscine comprise. Et l'outil Ma journée enchaîne jusqu'à quatre arrêts, avec le trajet en 3D.",
+    "stage": "#b0dffb",
+    "layers": [
+     {
+      "f": "b5-page.webp",
+      "iw": 1448,
+      "ih": 905,
+      "x": 8,
+      "y": 5.5,
+      "w": 84,
+      "z": 1,
+      "d": 0.5,
+      "kind": "mod",
+      "loc": true,
+      "v": "b5-page.mp4",
+      "alt": "La fiche de l’Auberge de nos Aïeux : aperçu de l’interface"
+     },
+     {
+      "f": "b5-auberge.webp",
+      "iw": 1200,
+      "ih": 750,
+      "x": -7,
+      "y": 51,
+      "w": 60,
+      "z": 2,
+      "d": 1.4,
+      "kind": "mod",
+      "v": "b5-auberge.mp4",
+      "px": 4,
+      "alt": "L’auberge modélisée sur la carte 3D : aperçu de l’interface"
+     },
+     {
+      "f": "b5-tel.webp",
+      "iw": 720,
+      "ih": 1506,
+      "x": 58,
+      "y": 36,
+      "w": 34,
+      "z": 3,
+      "d": 1,
+      "kind": "shape",
+      "loc": true,
+      "v": "b5-tel.mp4",
+      "vb": [
+       3.125,
+       1.494,
+       93.75,
+       97.01,
+       11.8
+      ],
+      "alt": "L’outil Ma journée : aperçu de l’interface"
+     }
+    ]
+   },
+   {
+    "n": "06",
+    "title": "La région filmée du ciel, et son cratère",
+    "text": "Les films d'en-tête ont été tournés sur place, au drone : les Éboulements au crépuscule, les Grands-Jardins, les rayons de soleil sur les champs. Et comme Charlevoix est née de la chute d'un astéroïde, une expo interactive en huit stations permet de déclencher l'impact, puis de lancer le sien sur la vraie carte.",
+    "stage": "#14307a",
+    "layers": [
+     {
+      "f": "b6-drone1.webp",
+      "iw": 1448,
+      "ih": 815,
+      "x": 8,
+      "y": 5.5,
+      "w": 84,
+      "z": 1,
+      "d": 0.5,
+      "kind": "mod",
+      "v": "b6-drone1.mp4",
+      "alt": "Les Éboulements au crépuscule, vus du drone : aperçu de l’interface"
+     },
+     {
+      "f": "b6-impact.webp",
+      "iw": 1128,
+      "ih": 976,
+      "x": -7,
+      "y": 43,
+      "w": 58,
+      "z": 3,
+      "d": 1.4,
+      "kind": "mod",
+      "loc": true,
+      "v": "b6-impact.mp4",
+      "px": 4,
+      "alt": "La station L’impact de l’expo sur le cratère : aperçu de l’interface"
+     },
+     {
+      "f": "b6-drone2.webp",
+      "iw": 900,
+      "ih": 506,
+      "x": 54,
+      "y": 45,
+      "w": 38,
+      "z": 2,
+      "d": 0.9,
+      "kind": "mod",
+      "v": "b6-drone2.mp4",
+      "alt": "Les Grands-Jardins, vus du drone : aperçu de l’interface"
+     },
+     {
+      "f": "b6-simulateur.webp",
+      "iw": 1128,
+      "ih": 700,
+      "x": 41,
+      "y": 65,
+      "w": 51,
+      "z": 4,
+      "d": 1.1,
+      "kind": "mod",
+      "loc": true,
+      "v": "b6-simulateur.mp4",
+      "alt": "La station du simulateur d’astéroïde : aperçu de l’interface"
+     },
+     {
+      "f": "b6-drone3.webp",
+      "iw": 900,
+      "ih": 506,
+      "x": 8,
+      "y": 84,
+      "w": 30,
+      "z": 2,
+      "d": 0.8,
+      "kind": "mod",
+      "v": "b6-drone3.mp4",
+      "alt": "Les rayons de soleil sur les champs, vus du drone : aperçu de l’interface"
+     }
+    ]
+   }
+  ]
+ },
  "camping-quebec": {
   "base": "cases/camping/",
   "meta": {

@@ -1,11 +1,12 @@
 import { useEffect, useRef, type CSSProperties } from 'react'
 import type { Project } from '../data/projects'
+import { prefersReducedMotion } from '../lib/gsap'
 
 const base = import.meta.env.BASE_URL
 const card = (slug: string, file: string, ext = 'webp') => `${base}cards/${slug}/${file}.${ext}`
 
 // Every project gets a composition for its Work card, built from real material: the site's actual screen, panels cut
-// from the case-study slides, or (Holo MD) the Figma modules. Six layouts, all square to the frame: nothing is rotated,
+// from the case-study slides, or (Holo MD) the Figma modules. Five layouts, all square to the frame: nothing is rotated,
 // skewed or cut on a slant — things are aligned on a shared centre line, with one margin and one corner radius.
 // Layers are decorative — the wrapper carries the description.
 type L = { src: string; cls: string }
@@ -20,7 +21,13 @@ function Layers({ items }: { items: L[] }) {
   )
 }
 
-export default function Scene({ p }: { p: Project }) {
+// a silent film laid over its picture, which stays underneath: it is what shows while the film loads, and for anyone who
+// asked for less motion. The file is only fetched once the card comes on screen.
+const Film = ({ src, small, cls }: { src: string; small?: string; cls: string }) => (
+  <video className={`${cls} sc-film`} data-src={src} data-small={small} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} onPlaying={(e) => e.currentTarget.classList.add('is-on')} />
+)
+
+export default function Scene({ p, paused = false }: { p: Project; paused?: boolean }) {
   const s = p.scene!
   const c = (f: string) => card(p.slug, f)
 
@@ -29,10 +36,34 @@ export default function Scene({ p }: { p: Project }) {
     root.current?.querySelectorAll('img').forEach((img) => void img.decode?.().catch(() => {}))
   }, [])
 
+  // the films run while the card is on screen, and rest once it leaves or a case study opens over it
+  const film = !!s.film
+  useEffect(() => {
+    if (!film || paused || prefersReducedMotion()) return
+    const films = [...root.current!.querySelectorAll('video')]
+    const small = window.matchMedia('(max-width: 800px)').matches
+    const io = new IntersectionObserver(
+      ([e]) => {
+        root.current?.classList.toggle('is-in', e.isIntersecting)
+        films.forEach((v) => {
+          if (!e.isIntersecting) return v.pause()
+          if (!v.src) v.src = small ? (v.dataset.small ?? v.dataset.src!) : v.dataset.src!
+          v.play().catch(() => {}) // refused (battery saver): the picture stays
+        })
+      },
+      { threshold: 0.2 },
+    )
+    io.observe(root.current!)
+    return () => {
+      io.disconnect()
+      films.forEach((v) => v.pause())
+    }
+  }, [film, paused])
+
   const wrap = (children: React.ReactNode) => (
     <div
       ref={root}
-      className={`scene scene--${s.kind} scene--${p.slug}${s.flip ? ' scene--flip' : ''}`}
+      className={`scene scene--${s.kind} scene--${p.slug}${s.flip ? ' scene--flip' : ''}${s.panel?.endsWith('phone') ? ' scene--phone' : ''}`}
       style={{ ['--bg' as string]: p.bg } as CSSProperties}
       role="img"
       aria-label={s.alt}
@@ -44,6 +75,17 @@ export default function Scene({ p }: { p: Project }) {
   switch (s.kind) {
     // The photo runs edge to edge; a panel from the case study sits in the lower right corner, on the frame's margin
     case 'bleed':
+      if (film)
+        return wrap(
+          <>
+            <img className="sc-bleed__screen" src={c('screen')} alt="" draggable={false} decoding="async" />
+            <Film cls="sc-bleed__screen" src={card(p.slug, 'screen', 'mp4')} small={card(p.slug, 'screen-sm', 'mp4')} />
+            <div className="sc-bleed__panel">
+              <img src={c(s.panel ?? 'p1')} alt="" draggable={false} decoding="async" />
+              <Film cls="sc-phone" src={card(p.slug, s.panel ?? 'p1', 'mp4')} small={card(p.slug, `${s.panel ?? 'p1'}-sm`, 'mp4')} />
+            </div>
+          </>,
+        )
       return wrap(
         <Layers
           items={[
@@ -60,18 +102,6 @@ export default function Scene({ p }: { p: Project }) {
           items={[
             { src: c('screen'), cls: 'sc-duo__screen' },
             { src: c(s.panel ?? 'p1'), cls: 'sc-duo__panel' },
-          ]}
-        />,
-      )
-
-    // Three panels in a row, equal in size and spacing
-    case 'trio':
-      return wrap(
-        <Layers
-          items={[
-            { src: c('p1'), cls: 'sc-trio__a' },
-            { src: c('p2'), cls: 'sc-trio__b' },
-            { src: c('p3'), cls: 'sc-trio__c' },
           ]}
         />,
       )

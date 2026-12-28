@@ -160,6 +160,9 @@ img { display: block; max-width: 100%; }
 .pv__head h2 { margin: 1rem 0 0.8rem; font-size: clamp(2.8rem, 9vw, 9rem); font-weight: 700; line-height: 0.92; letter-spacing: -0.05em; }
 .pv__tags { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
 .pv__summary { margin-top: 1.6rem; max-width: 52ch; font-size: clamp(1.1rem, 1.8vw, 1.5rem); line-height: 1.4; opacity: 0.85; }
+.pv__visit { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 48px; margin-top: 2rem; padding: 0 1.6rem; border-radius: 999px; background: var(--accent); color: var(--pv-bg); font-weight: 600; }
+.pv__visit span { transition: transform 0.3s; }
+.pv__visit:hover span { transform: translate(2px, -2px); }
 .pv__slides { max-width: var(--case-w); margin: 0 auto; display: grid; gap: clamp(1rem, 2.5vw, 2rem); }
 .pv__slide { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; border-radius: var(--radius); background: rgba(255, 255, 255, 0.05); }
 .pv__next { display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; width: 100%; max-width: var(--case-w); margin: 12vh auto 0; padding: 4rem 0 6rem; border-top: 1px solid rgba(255, 255, 255, 0.25); text-align: left; }

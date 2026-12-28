@@ -59,11 +59,11 @@ export default function App() {
         </Suspense>
       ) : (
         <>
-          {!ready && <Preloader images={projects.map(mockupOf)} onDone={() => setReady(true)} />}
+          {!ready && <Preloader images={projects.map((p) => mockupOf(p, lang))} onDone={() => setReady(true)} />}
           <Nav ready={ready} />
           <main>
             <Hero ready={ready} />
-            <Work onOpen={(p) => setSlug(p.slug)} />
+            <Work onOpen={(p) => setSlug(p.slug)} paused={!!project} />
             <About />
             <Others />
             <Contact ready={ready} />

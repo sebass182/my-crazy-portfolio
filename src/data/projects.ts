@@ -11,13 +11,16 @@ export type Project = {
   scene?: Scene // when set, the Work card shows this composed scene instead of the flat deck mockup
   story?: 'holo' // a hand-built case-study page replaces the deck slides
   meta?: Meta // role / agency / scope / tools, shown under the title
+  loc?: boolean // when set, the hero strip mockup and the card's phone also exist in English, under en/
+  url?: string // when set, the case study gets a “visit the site” button
   brand?: Brand // when set, the case study opens with a brand panel (logo, palette, type, pattern)
 }
 
 // Each Work card has its own composition (see components/Scenes.tsx)
-export type SceneKind = 'bleed' | 'duo' | 'trio' | 'login' | 'laptop' | 'bento'
-// panel = which case-study panel (p1 / p2 / p3) sits beside the screen; flip = panel on the left
-export type Scene = { kind: SceneKind; alt: string; panel?: 'p1' | 'p2' | 'p3'; flip?: boolean }
+export type SceneKind = 'bleed' | 'duo' | 'login' | 'laptop' | 'bento'
+// panel = which case-study panel (p1 / p2 / p3, or a phone cut-out) sits beside the screen; flip = panel on the left;
+// film = the screen and the panel are also films (same name, .mp4), played over their pictures while the card is on screen
+export type Scene = { kind: SceneKind; alt: string; panel?: 'p1' | 'p2' | 'p3' | 'phone' | 'en/phone'; flip?: boolean; film?: boolean }
 
 // Read off each deck cover slide
 export type Meta = { role: string; agency: string; scope: string; tools: string }
@@ -36,9 +39,9 @@ const PAGES = 6
 const pad = (n: number) => String(n).padStart(2, '0')
 const base = import.meta.env.BASE_URL
 const slide = (n: number) => `${base}work/t${pad(n)}.webp` // 1920px
-const slideSm = (n: number) => `${base}work/t${pad(n)}-sm.webp` // 960px
+const slideSm = (n: number, dir = '') => `${base}work/${dir}t${pad(n)}-sm.webp` // 960px
 
-export const mockupOf = (p: Project) => slideSm(p.cover + 1) // card + hero strip
+export const mockupOf = (p: Project, lang: 'fr' | 'en') => slideSm(p.cover + 1, p.loc && lang === 'en' ? 'en/' : '') // card + hero strip
 
 export type Slide = { src: string; alt: string }
 export const slidesOf = (p: Project): Slide[] => {
@@ -51,8 +54,23 @@ export const slidesOf = (p: Project): Slide[] => {
 
 export const projects: Project[] = [
   {
-    slug: 'camping-quebec',
+    slug: 'tout-charlevoix',
     n: '01',
+    name: 'Tout Charlevoix',
+    tags: 'Carte 3D, tourisme, produit complet',
+    summary:
+      "Un portail touristique bilingue bâti autour d'une carte 3D au relief réel : 18 villages, plus de 400 adresses, la faune, les sentiers et les événements.",
+    bg: '#020e26',
+    accent: '#7cc7f5',
+    cover: 0,
+    loc: true,
+    scene: { kind: 'bleed', panel: 'phone', film: true, alt: 'Tout Charlevoix : le soleil se couche sur Saint-Irénée dans la carte 3D, et la même carte sur téléphone avec un orignal dans un lac' },
+    details: ['carte 3D au relief réel', 'guide complet, en français et en anglais', 'faune, sentiers, villages et saisons'],
+    url: 'https://toutcharlevoix.com/',
+  },
+  {
+    slug: 'camping-quebec',
+    n: '02',
     name: 'Camping Québec',
     tags: 'Ancrage produit, UX B2C/B2B complexe',
     summary:
@@ -69,7 +87,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'air-transat-ria',
-    n: '02',
+    n: '03',
     name: 'Air Transat / Ria',
     tags: 'Notoriété de marque, IA Inbound',
     summary:
@@ -86,14 +104,14 @@ export const projects: Project[] = [
   },
   {
     slug: 'essll',
-    n: '03',
+    n: '04',
     name: 'ESSLLL',
     tags: 'Autonomie créative, GenAI, Growth & chiffres réels',
     summary: "Direction artistique et croissance d'une marque musicale entièrement produite par IA.",
     bg: '#1f1f1f',
     accent: '#b89b6a',
     cover: 19,
-    scene: { kind: 'trio', alt: 'ESSLLL : trois visuels de la marque musicale alignés en triptyque' },
+    scene: { kind: 'bleed', panel: 'phone', film: true, alt: 'ESSLLL : un homme sur une falaise, la cape dans le vent, et le site esslll.com qui défile sur un téléphone' },
     details: [
       'direction artistique et univers visuel généré par IA',
       'production multimédia et déclinaisons de contenus vidéo',
@@ -102,7 +120,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'holo-md',
-    n: '04',
+    n: '05',
     name: 'Holo MD',
     tags: 'SaaS MedTech complexe, HIPAA, AI clinique',
     summary:
@@ -126,7 +144,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'maia',
-    n: '05',
+    n: '06',
     name: 'Maïa',
     tags: 'Branding B2B, plateforme d’acquisition',
     summary:
@@ -156,7 +174,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'bijouterie-lavigueur',
-    n: '06',
+    n: '07',
     name: 'Bijouterie Lavigueur',
     tags: 'E-commerce luxe, DA premium',
     summary:
@@ -169,7 +187,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'intelli-jeunes',
-    n: '07',
+    n: '08',
     name: 'Intelli Jeunes',
     tags: 'Gamification, univers ludique, 3D/IA',
     summary:
@@ -186,7 +204,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'staking-data',
-    n: '08',
+    n: '09',
     name: 'Staking Data / View',
     tags: 'Data visualization, dashboards fintech',
     summary:
@@ -199,7 +217,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'globalia-brand',
-    n: '09',
+    n: '10',
     name: 'Globalia Brand Identity',
     tags: 'Cap-stone : direction artistique d’agence 360°',
     summary:

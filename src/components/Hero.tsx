@@ -6,7 +6,7 @@ import { useLang } from '../i18n/context'
 import { magnetic } from '../lib/magnetic'
 
 export default function Hero({ ready }: { ready: boolean }) {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const root = useRef<HTMLElement>(null)
   const [shader, setShader] = useState(false) // true while the WebGL backdrop is drawing; the CSS blobs are the fallback
   const intro = useRef<gsap.core.Timeline | null>(null)
@@ -127,7 +127,7 @@ export default function Hero({ ready }: { ready: boolean }) {
       <div className="hero__marquee" aria-hidden="true">
         <div className="hero__track">
           {strip.map((p, i) => (
-            <img key={i} src={mockupOf(p)} alt="" draggable={false} decoding="async" />
+            <img key={i} src={mockupOf(p, lang)} alt="" draggable={false} decoding="async" />
           ))}
         </div>
       </div>

@@ -6,7 +6,7 @@ import { useLang } from '../i18n/context'
 
 /* A case study built the way the Holo MD page is, from the Figma deck:
      the laptop → À propos (the paragraph and the photo, the three goals floating over it) → the three objective
-     slides, rebuilt layer by layer, as cards that stack.
+     slides (or more, one per topic), rebuilt layer by layer, as cards that stack.
    Everything comes from src/data/cases.ts (itself built from the deck: each module of each slide is its own image,
    placed where the deck puts it). Same grid, type scale and holo.css as the Holo MD page. */
 
@@ -17,6 +17,13 @@ function Pic({ data, f, iw, ih, alt = '', lazy = false, className, style }: { da
   const src = data ? `${base}${data.base}${f}` : `${base}${f}`
   return <img className={className} style={style} src={src} width={iw} height={ih} alt={alt} loading={lazy ? 'lazy' : undefined} decoding="async" draggable={false} />
 }
+
+// a silent film of the same view, laid over its picture: the picture stays underneath (it is what shows while the film
+// loads, and for anyone who asked for less motion). Nothing is fetched until the slide is in front: see "films" below.
+function Film({ data, v, className = 'hl__v', style }: { data: CaseData; v: string; className?: string; style?: CSSProperties }) {
+  return <video className={className} style={style} src={`${base}${data.base}${v}`} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} onPlaying={(e) => e.currentTarget.classList.add('is-on')} />
+}
+const onPhone = ([x, y, w, h, r]: [number, number, number, number, number]): CSSProperties => ({ inset: 'auto', left: `${x}%`, top: `${y}%`, width: `${w}%`, height: `${h}%`, borderRadius: `${r}% / ${(r * w) / h / 2.09}%` })
 
 const place = (l: Pick<CaseLayer, 'x' | 'y' | 'w'>): CSSProperties => ({ left: `${l.x}%`, top: `${l.y}%`, width: `${l.w}%` })
 // where a module runs off the slide its edge stays square (the deck crops it there); everywhere else it is rounded.
@@ -93,6 +100,23 @@ export default function CaseStudy({ project, data }: { project: Project; data: C
         gsap.to(li, { scale: 0.93, ease: 'none', scrollTrigger: cover })
         gsap.to(li.querySelector('.hc-slide__shade'), { opacity: 0.66, ease: 'none', scrollTrigger: cover })
       })
+
+      /* films: a card's films play while it is the one in front, and stop as soon as the next card has covered it */
+      const films = (box: Element, trigger: Element, next?: HTMLElement) => {
+        const vids = all<HTMLVideoElement>('video', box)
+        if (!vids.length) return
+        ScrollTrigger.create({
+          trigger,
+          scroller,
+          start: 'top bottom',
+          endTrigger: next ?? trigger,
+          end: next ? () => `top ${(parseFloat(next.style.top) || 0) + (parseFloat(getComputedStyle(scroller).paddingTop) || 0) + 60}px` : 'bottom top',
+          onToggle: (self) => vids.forEach((v) => (self.isActive ? void v.play().catch(() => {}) : v.pause())),
+        })
+      }
+      films(q('.hc-slide--hero'), q('.hc-slide--hero'))
+      films(q('.hc-intro'), q('.hc-intro'))
+      stack.forEach((li, i) => films(li, li, stack[i + 1]))
 
       /* The slides (the laptop first, then the three objective slides).
          Three independent channels per layer so the effects never fight each other:
@@ -194,6 +218,7 @@ export default function CaseStudy({ project, data }: { project: Project; data: C
             <div className="hl__s">
               <div className="dev">
                 <Pic data={data} f={hero.f} iw={hero.iw} ih={hero.ih} alt={hero.alt} className="dev__screen" style={{ left: `${hero.x}%`, top: `${hero.y}%`, width: `${hero.w}%` }} />
+                {hero.v && <Film data={data} v={hero.v} className="dev__screen hl__v" style={{ inset: 'auto', left: `${hero.x}%`, top: `${hero.y}%`, width: `${hero.w}%`, height: 'auto', aspectRatio: `${hero.iw} / ${hero.ih}` }} />}
                 <Pic f={LAPTOP.f} iw={LAPTOP.iw} ih={LAPTOP.ih} className="dev__laptop" />
               </div>
             </div>
@@ -209,7 +234,8 @@ export default function CaseStudy({ project, data }: { project: Project; data: C
         </div>
         <figure className="hc-photo" style={{ ['--chip' as string]: project.bg }}>
           <div className="hc-photo__frame">
-            <Pic data={data} {...intro.photo} />
+            <Pic data={data} f={intro.photo.f} iw={intro.photo.iw} ih={intro.photo.ih} alt={intro.photo.alt} />
+            {intro.photo.v && <Film data={data} v={intro.photo.v} />}
           </div>
           <ol className="chips" aria-label={t.goalsAria}>
             {intro.chips.map((c, i) => (
@@ -245,11 +271,12 @@ export default function CaseStudy({ project, data }: { project: Project; data: C
                   className={`hl hl--${l.kind}${cuts(l)}`}
                   key={l.f}
                   data-depth={l.d}
-                  style={l.kind === 'bg' ? { zIndex: 0 } : { ...place(l), zIndex: l.z }}
+                  style={l.kind === 'bg' ? { zIndex: 0 } : { ...place(l), zIndex: l.z, ...(l.px !== undefined && { ['--px' as string]: l.px }) }}
                   aria-hidden={l.alt ? undefined : true}
                 >
                   <div className="hl__s">
                     <Pic data={data} f={l.f} iw={l.iw} ih={l.ih} alt={l.alt} lazy />
+                    {l.v && <Film data={data} v={l.v} style={l.vb && onPhone(l.vb)} />}
                   </div>
                 </div>
               ))}

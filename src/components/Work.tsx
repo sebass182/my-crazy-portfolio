@@ -15,7 +15,7 @@ const FOCUS = { scale: 0.78, opacity: 0.7 }
 const DESKTOP = '(min-width: 801px) and (prefers-reduced-motion: no-preference)'
 const STACKED = '(max-width: 800px), (prefers-reduced-motion: reduce)'
 
-export default function Work({ onOpen }: { onOpen: (p: Project) => void }) {
+export default function Work({ onOpen, paused }: { onOpen: (p: Project) => void; paused: boolean }) {
   const projects = useProjects()
   const { t } = useLang()
   const root = useRef<HTMLElement>(null)
@@ -200,7 +200,7 @@ export default function Work({ onOpen }: { onOpen: (p: Project) => void }) {
                 style={{ ['--accent' as string]: p.accent }}
               >
                 <div className="card__frame">
-                  <Scene p={p} />
+                  <Scene p={p} paused={paused} />
                 </div>
               </button>
               {/* the caption opens the project too (a mouse / touch target only: the frame's button is the keyboard one),

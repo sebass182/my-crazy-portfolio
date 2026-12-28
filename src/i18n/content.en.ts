@@ -2,9 +2,16 @@
 // The pictures, mockups and screenshots are never touched: only the words around them change language.
 // Camping Québec's texts are the ones from the English deck; the others are written to match their tone.
 
-export type ProjectEn = { tags: string; summary: string; details: [string, string, string]; sceneAlt: string; meta?: { role: string; agency: string; scope: string; tools: string } }
+export type ProjectEn = { tags: string; summary: string; details: [string, string, string]; sceneAlt: string; url?: string; meta?: { role: string; agency: string; scope: string; tools: string } }
 
 export const projectsEn: Record<string, ProjectEn> = {
+  'tout-charlevoix': {
+    tags: '3D map, tourism, end-to-end product',
+    summary: 'A bilingual travel portal built around a 3D map with real terrain: 18 villages, more than 400 places, wildlife, trails and events.',
+    details: ['3D map with real terrain', 'complete guide, in French and English', 'wildlife, trails, villages and seasons'],
+    sceneAlt: 'Tout Charlevoix: the sun sets over Saint-Irénée in the 3D map, and the same map on a phone with a moose standing in a lake',
+    url: 'https://toutcharlevoix.com/en/',
+  },
   'camping-quebec': {
     tags: 'Product anchoring, complex B2C/B2B UX',
     summary: 'Overhaul of the official tourism platform: a campsite search engine, favorites and a B2B portal for operators.',
@@ -21,7 +28,7 @@ export const projectsEn: Record<string, ProjectEn> = {
     tags: 'Creative autonomy, GenAI, growth & real numbers',
     summary: 'Art direction and growth of a music brand produced entirely with AI.',
     details: ['art direction and an AI-generated visual universe', 'multimedia production and video content', 'distribution, streaming and the Patreon community'],
-    sceneAlt: 'ESSLLL: three visuals of the music brand lined up as a triptych',
+    sceneAlt: 'ESSLLL: a man on a cliff with his cape in the wind, and the esslll.com site scrolling on a phone',
   },
   'holo-md': {
     tags: 'Complex MedTech SaaS, HIPAA, clinical AI',
@@ -73,10 +80,25 @@ export type CaseEn = {
   photoAlt: string
   lead: string
   chips: [string, string, string]
-  slides: [{ title: string; text: string }, { title: string; text: string }, { title: string; text: string }]
+  slides: { title: string; text: string }[]
 }
 
 export const casesEn: Record<string, CaseEn> = {
+  'tout-charlevoix': {
+    meta: { role: 'Creator, designer & art director', agency: 'Personal project', scope: '3D map · Bilingual guide · Drone films · Brand identity · SEO', tools: 'Claude Code · three.js · Blender' },
+    heroAlt: 'Home page: Tout Charlevoix',
+    photoAlt: 'The steeple of Les Éboulements at sunset, in front of the St. Lawrence and Isle-aux-Coudres',
+    lead: 'This personal project starts from a simple idea, showing what Charlevoix looks like before you go. I imagined a portal where you first discover the region in relief, on a 3D map you turn with a fingertip, then in detail, with its villages, restaurants, trails and events. From the idea to the launch, everything was designed and directed solo, with the help of AI.',
+    chips: ['Show the region in 3D before the trip', 'Bring every address together, in two languages', 'Stay fast, even on an old phone'],
+    slides: [
+      { title: 'A 3D map with real terrain, full of life', text: 'The terrain comes from public LiDAR surveys: every mountain is where it should be. And the region moves. Skiers race down the runs, the ferry crosses to Isle-aux-Coudres, kayaks follow the shore and cyclists ride through the village. All of them are modelled in Blender and light enough to run in the browser, with nothing to install.' },
+      { title: 'Wildlife, trails, villages: three buttons to explore', text: 'The Wildlife button leads to 21 animals, from beluga to moose, each in its own habitat. The Trails button draws the route on the mountain, with its length, climb and profile. The Villages button circles a village while the day fades and the lights come on.' },
+      { title: 'Four seasons, day, night and live weather', text: 'One click changes the season: snow covers the summits, leaves turn red, green comes back. A slider goes from morning to a starry night. And the Live button gives the real weather, wind and tide, then sets the map to the current hour and season.' },
+      { title: 'A complete guide, in French and English', text: 'More than 600 pages per language: villages, restaurants, places to stay, beaches, hikes and an events calendar. Every page has its own header photo or film, its link to the map and its data for search engines.' },
+      { title: 'A page for every business, and handy tools', text: 'More than 400 places have their own page. The one for Auberge de nos Aïeux, in Les Éboulements, gives the essentials, the local weather of the day and the events a few minutes away. The inn is even modelled on the map, pool included. And the My day tool links up to four stops, with the route in 3D.' },
+      { title: 'The region from the sky, and its crater', text: 'The header films were shot on site, by drone: Les Éboulements at dusk, Grands-Jardins, sunbeams over the fields. And since Charlevoix was born from an asteroid strike, an interactive exhibit in eight stations lets you trigger the impact, then launch your own on the real map.' },
+    ],
+  },
   'camping-quebec': {
     meta: { role: 'Senior UI/UX Web Designer', agency: 'Globalia', scope: 'B2C/B2B architecture · Geolocated search · Operator portal', tools: 'Figma' },
     heroAlt: 'Home page: Camping Québec',

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { gsap, SplitText, useGSAP } from '../lib/gsap'
+import { gsap, prefersReducedMotion, SplitText, useGSAP } from '../lib/gsap'
 import { magnetic } from '../lib/magnetic'
 import { track } from '../lib/track'
 import { useLang } from '../i18n/context'
@@ -56,6 +56,7 @@ export default function Lab({ onOpen, paused }: { onOpen: (p: Project) => void; 
         engine = createEngine({
           host: stage.current!,
           screens: projects.map((p) => `${base}cards/${p.slug}/screen.webp`),
+          films: projects.map((p) => (p.scene?.film && !prefersReducedMotion() ? `${base}cards/${p.slug}/screen${isLow() ? '-sm' : ''}.mp4` : undefined)),
           portrait: `${base}about/selfie.webp`,
           others: others.map((o) => ({ src: `${base}others/${o.f}`, w: o.w, h: o.h })),
           low: isLow(),
@@ -198,7 +199,7 @@ export default function Lab({ onOpen, paused }: { onOpen: (p: Project) => void; 
       const frontName = q<HTMLElement>('.lab-others__name')
 
       const tick = (time: number, deltaMs: number) => {
-        if (pausedRef.current || held) return
+        if (pausedRef.current || held) return eng.rest()
         const dt = Math.min(0.05, Math.max(0.001, deltaMs / 1000))
         const goal = window.scrollY / range()
         const prev = cur
